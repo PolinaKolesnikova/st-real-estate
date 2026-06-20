@@ -33,7 +33,6 @@ export function ApplicationForm({
   const validateEmail = (value: string) => {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
   };
-
   const handleSubmit = async (
     e: React.FormEvent
   ) => {
@@ -65,8 +64,7 @@ export function ApplicationForm({
         {
           method: "POST",
           headers: {
-            "Content-Type":
-              "application/json",
+            "Content-Type": "application/json",
           },
           body: JSON.stringify({
             name,
@@ -78,9 +76,7 @@ export function ApplicationForm({
       );
 
       if (!response.ok) {
-        throw new Error(
-          "Ошибка отправки"
-        );
+        throw new Error("Ошибка отправки");
       }
 
       setSuccess(true);
@@ -94,45 +90,13 @@ export function ApplicationForm({
         setSuccess(false);
       }, 4000);
     } catch (error) {
+      console.error(error);
+
       alert(
         "Не удалось отправить заявку"
       );
     }
   };
-    e.preventDefault();
-
-    const newErrors = {
-      name: name.trim() === "",
-      phone: phone.trim() === "",
-      email: email.trim() === "",
-      emailFormat:
-        email.trim() !== "" &&
-        !validateEmail(email),
-    };
-
-    setErrors(newErrors);
-
-    if (
-      newErrors.name ||
-      newErrors.phone ||
-      newErrors.email ||
-      newErrors.emailFormat
-    ) {
-      return;
-    }
-
-    setSuccess(true);
-
-    setName("");
-    setPhone("");
-    setEmail("");
-    setMessage("");
-
-    setTimeout(() => {
-      setSuccess(false);
-    }, 4000);
-  };
-
   return (
     <div
       className="

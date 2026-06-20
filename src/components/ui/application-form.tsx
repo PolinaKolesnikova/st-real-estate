@@ -34,7 +34,71 @@ export function ApplicationForm({
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (
+    e: React.FormEvent
+  ) => {
+    e.preventDefault();
+
+    const newErrors = {
+      name: name.trim() === "",
+      phone: phone.trim() === "",
+      email: email.trim() === "",
+      emailFormat:
+        email.trim() !== "" &&
+        !validateEmail(email),
+    };
+
+    setErrors(newErrors);
+
+    if (
+      newErrors.name ||
+      newErrors.phone ||
+      newErrors.email ||
+      newErrors.emailFormat
+    ) {
+      return;
+    }
+
+    try {
+      const response = await fetch(
+        "/api/contact",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type":
+              "application/json",
+          },
+          body: JSON.stringify({
+            name,
+            phone,
+            email,
+            message,
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(
+          "Ошибка отправки"
+        );
+      }
+
+      setSuccess(true);
+
+      setName("");
+      setPhone("");
+      setEmail("");
+      setMessage("");
+
+      setTimeout(() => {
+        setSuccess(false);
+      }, 4000);
+    } catch (error) {
+      alert(
+        "Не удалось отправить заявку"
+      );
+    }
+  };
     e.preventDefault();
 
     const newErrors = {

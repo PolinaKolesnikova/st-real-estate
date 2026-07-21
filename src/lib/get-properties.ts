@@ -216,7 +216,9 @@ export async function getProperties() {
     const response = await fetch(
       "https://vladis.vt24.ru/advert-feed/410d865f-e958-4b5f-a419-8db307ce988b",
       {
-        cache: "no-store",
+        next: {
+          revalidate: 300,
+        },
         signal: controller.signal,
       }
     );
@@ -237,8 +239,33 @@ export async function getProperties() {
 
     const data = parser.parse(xml);
 
-    const offers =
-      data["realty-feed"]?.offer || [];
+    // Для диагностики
+    console.log("Структура XML:");
+    console.log(Object.keys(data));
+
+    // Поддержка разных вариантов структуры XML
+    const feed =
+      data["realty-feed"] ||
+      data.realtyFeed ||
+      data.realty_feed ||
+      data;
+
+    let offers = feed.offer || [];
+
+    if (!Array.isArray(offers)) {
+      offers = [offers];
+    }
+
+    console.log("Количество объектов:", offers.length);
+
+    if (offers.length > 0) {
+      console.log("Первый объект:", {
+        id: offers[0]["@_internal-id"],
+        category: offers[0].category,
+        locality:
+          offers[0].location?.["locality-name"],
+      });
+    }
 
     return offers.map((offer: any) => {
       const locality =
@@ -253,15 +280,18 @@ export async function getProperties() {
         offer.location?.address || "";
 
       return {
-        id: offer["@_internal-id"],
+        id:
+          offer["@_internal-id"] ||
+          offer["@internal-id"] ||
+          crypto.randomUUID(),
 
         title: createTitle(
-          offer.category,
+          offer.category || "",
           Number(offer.rooms || 0)
         ),
 
         type: normalizeType(
-          offer.category
+          offer.category || ""
         ),
 
         district: normalizeDistrict(

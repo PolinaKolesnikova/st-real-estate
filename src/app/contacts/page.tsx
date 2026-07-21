@@ -174,18 +174,7 @@ export default function ContactsPage() {
                         className="
                           text-[16px]
                           md:text-[18px]
-
-                          text-[#F5F3F1]
-                        "
-                      >
-                        +7 (495) 200-85-85
-                      </p>
-
-                      <p
-                        className="
-                          text-[18px]
-
-                          text-[#F5F3F1]
+                                                    text-[#F5F3F1]
                         "
                       >
                         +7 (926) 174-74-37

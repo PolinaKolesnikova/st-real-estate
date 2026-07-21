@@ -218,7 +218,7 @@ export function Header() {
             >
               {/* PHONE */}
               <a
-                href="tel:+74952008585"
+                href="tel:+79261747437"
                 className="
                   hidden
 
@@ -236,7 +236,7 @@ export function Header() {
                   lg:block
                 "
               >
-                +7 (495) 200-85-85
+                +7 (926) 174-74-37
               </a>
 
               {/* DESKTOP BUTTON */}
@@ -363,7 +363,7 @@ export function Header() {
 
           <div className="mt-14">
             <a
-              href="tel:+74952008585"
+              href="tel:+79261747437"
               className="
                 block
                 mb-8
@@ -373,7 +373,7 @@ export function Header() {
                 text-[#8B8B90]
               "
             >
-              +7 (495) 200-85-85
+              +7 (926) 174-74-37
             </a>
 
             <Button>

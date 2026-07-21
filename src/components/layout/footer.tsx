@@ -162,8 +162,6 @@ export function Footer() {
                     text-[#908E8E]
                   "
                 >
-                  +7 (495) 200-85-85
-                  <br />
                   +7 (926) 174-74-37
                 </div>
               </div>
